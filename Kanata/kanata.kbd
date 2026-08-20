@@ -1,0 +1,87 @@
+;; ============================================================================
+;; Kanata Configuration - Version 1.0
+;;
+;; Philosophy:
+;;   • Tap Caps  -> Caps Lock
+;;   • Hold Caps -> Left Ctrl
+;;
+;;   • Tap Space  -> Space
+;;   • Hold Space -> Navigation Layer
+;;
+;; Navigation Layer:
+;;   I = Up        J = Left      K = Down     L = Right
+;;   U = Home      O = End
+;;   M = PageDown  , = PageUp
+;;   Backspace = Delete
+;; ============================================================================
+
+(defsrc
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+  caps a    s    d    f    g    h    j    k    l    ;    '    ret
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft
+       lmet lalt           spc                 rmet rctl
+)
+
+;; ----------------------------------------------------------------------------
+;; Base Layer
+;; ----------------------------------------------------------------------------
+(defoverrides
+  ;; shift + - gives you - (hyphen) and
+  ;; simply pressing - gives you _ (underscore).
+  ;; it is essentially a swap
+
+  (min)      (lsft min)
+  (lsft min) (min)
+)
+
+(deflayermap (base)
+
+  ;; Tap = Caps Lock
+  ;; Hold = Left Ctrl
+  caps (tap-hold 175 175 caps lctl)
+
+  ;; Tap = Space
+  ;; Hold = Navigation Layer
+  spc  (tap-hold 175 175 spc (layer-while-held nav))
+
+  ;; Tap = ` (backtick)
+  ;; Hold = "raw space" layer (space becomes a normal repeatable key)
+  grv  (tap-hold 250 250 grv (layer-while-held rawspace))
+
+)
+
+;; ----------------------------------------------------------------------------
+;; Raw Space Layer (hold backtick) — space behaves like an unmodified key,
+;; so holding it repeats spaces normally instead of triggering nav.
+;; ----------------------------------------------------------------------------
+(deflayermap (rawspace)
+
+  spc spc
+
+)
+
+
+;; ----------------------------------------------------------------------------
+;; Navigation Layer (hold Space)
+;; ----------------------------------------------------------------------------
+(deflayermap (nav)
+
+  ;; Arrow Keys
+  i up
+  j left
+  k down
+  l right
+
+  ;; Home / End
+  u home
+  o end
+
+  ;; Paging
+  m pgdn
+  , pgup
+
+  ;; Forward delete
+  bspc del
+
+)

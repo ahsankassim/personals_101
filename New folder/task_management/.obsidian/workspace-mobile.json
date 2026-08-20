@@ -1,0 +1,198 @@
+{
+  "main": {
+    "id": "250af07df18ad626",
+    "type": "split",
+    "children": [
+      {
+        "id": "25763ce7b2efd4f4",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6e1b62dd3ef264fb",
+            "type": "leaf",
+            "state": {
+              "type": "task-flow-view",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "Task Flow"
+            }
+          },
+          {
+            "id": "53586a53b14b3fc4",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Long Tasks/Active/Agentic ai.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Agentic ai"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "ea6a091a01224680",
+    "type": "mobile-drawer",
+    "children": [
+      {
+        "id": "543524759f780c56",
+        "type": "leaf",
+        "state": {
+          "type": "file-explorer",
+          "state": {
+            "sortOrder": "alphabetical",
+            "autoReveal": false,
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-folder-closed",
+          "title": "Files"
+        }
+      },
+      {
+        "id": "204ef30d88f6daa3",
+        "type": "leaf",
+        "state": {
+          "type": "search",
+          "state": {
+            "query": "",
+            "matchingCase": false,
+            "explainSearch": false,
+            "collapseAll": false,
+            "extraContext": false,
+            "sortOrder": "alphabetical"
+          },
+          "icon": "lucide-search",
+          "title": "Search"
+        }
+      },
+      {
+        "id": "c29becbd58b52a39",
+        "type": "leaf",
+        "state": {
+          "type": "tag",
+          "state": {
+            "sortOrder": "frequency",
+            "useHierarchy": true,
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-tags",
+          "title": "Tags"
+        }
+      },
+      {
+        "id": "8dfd6409e8b69456",
+        "type": "leaf",
+        "state": {
+          "type": "all-properties",
+          "state": {
+            "sortOrder": "frequency",
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-archive",
+          "title": "All properties"
+        }
+      },
+      {
+        "id": "b76282aec388fa2d",
+        "type": "leaf",
+        "state": {
+          "type": "bookmarks",
+          "state": {
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-bookmark",
+          "title": "Bookmarks"
+        }
+      }
+    ],
+    "currentTab": 0
+  },
+  "right": {
+    "id": "6addc180a29a86ba",
+    "type": "mobile-drawer",
+    "children": [
+      {
+        "id": "5a85c4c4cd740f7a",
+        "type": "leaf",
+        "state": {
+          "type": "backlink",
+          "state": {
+            "file": "Long Tasks/Active/Agentic ai.md",
+            "collapseAll": false,
+            "extraContext": false,
+            "sortOrder": "alphabetical",
+            "showSearch": false,
+            "searchQuery": "",
+            "backlinkCollapsed": false,
+            "unlinkedCollapsed": true
+          },
+          "icon": "links-coming-in",
+          "title": "Backlinks"
+        }
+      },
+      {
+        "id": "fedc56c78e71eed5",
+        "type": "leaf",
+        "state": {
+          "type": "outgoing-link",
+          "state": {
+            "linksCollapsed": false,
+            "unlinkedCollapsed": true
+          },
+          "icon": "links-going-out",
+          "title": "Outgoing links"
+        }
+      },
+      {
+        "id": "f508867ad883e40c",
+        "type": "leaf",
+        "state": {
+          "type": "outline",
+          "state": {
+            "followCursor": false,
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-list",
+          "title": "Outline"
+        }
+      }
+    ],
+    "currentTab": 0
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false,
+      "task-flow:Open Task Flow": false
+    }
+  },
+  "active": "6e1b62dd3ef264fb",
+  "lastOpenFiles": [
+    "Long Tasks/Active/Agentic ai.md",
+    "Short Tasks/Create a feature.md",
+    "Long Tasks/Active/Pickup.md",
+    "Short Tasks/hello world!.md",
+    "Long Tasks/Active/Go to the office on time.md",
+    "Long Tasks/Active/Pickup (copy).md",
+    "Short Tasks/Go to the office on time.md",
+    "Long Tasks/Active/kill nafees.md",
+    "Short Tasks/hello shit!.md",
+    "Untitled"
+  ]
+}

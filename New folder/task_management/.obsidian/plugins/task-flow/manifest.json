@@ -1,0 +1,9 @@
+{
+  "id": "task-flow",
+  "name": "Task Flow",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Long and short task workflow with due-date sorting and archiving.",
+  "author": "Local vault",
+  "isDesktopOnly": false
+}
