@@ -1,19 +1,32 @@
 ;; ============================================================================
-;; Kanata Configuration - Version 1.0
+;; Kanata Configuration - Version 1.3
 ;;
 ;; Philosophy:
 ;;   • Tap Caps  -> Caps Lock
 ;;   • Hold Caps -> Left Ctrl
 ;;
+;;   • Tap Enter  -> Enter
+;;   • Hold Enter -> Right Ctrl   (for shortcuts with the LEFT hand)
+;;
 ;;   • Tap Space  -> Space
 ;;   • Hold Space -> Navigation Layer
 ;;
-;; Navigation Layer:
+;; Navigation Layer (hold Space):
 ;;   I = Up        J = Left      K = Down     L = Right
 ;;   U = Home      O = End
 ;;   M = PageDown  , = PageUp
 ;;   Backspace = Delete
+;;   H = switch to MOUSE layer (stays on after you release Space)
+;;
+;; Mouse Layer (press Space + H to enter, tap Space to leave):
+;;   I J K L = move cursor (speeds up the longer you hold)
+;;   U = Left click     O = Right click
+;;   H = Scroll up      ; = Scroll down
+;;   Caps = Ctrl        Shift = Shift   (for Ctrl+click, Shift+click, Ctrl+scroll)
+;;   Space = back to typing
+;;   Every other key does nothing.
 ;; ============================================================================
+
 
 (defsrc
   grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
@@ -24,7 +37,7 @@
 )
 
 ;; ----------------------------------------------------------------------------
-;; Base Layer
+;; Overrides
 ;; ----------------------------------------------------------------------------
 (defoverrides
   ;; shift + - gives you - (hyphen) and
@@ -35,11 +48,36 @@
   (lsft min) (min)
 )
 
+;; ----------------------------------------------------------------------------
+;; Aliases (mouse actions)
+;; Numbers are tuning knobs:
+;;   movemouse-accel-*  = interval(ms)  accel-time(ms)  min-speed  max-speed
+;;   mwheel-*           = interval(ms)  distance
+;; ----------------------------------------------------------------------------
+(defalias
+  mvup (movemouse-accel-up 10 600 4 12)
+  mvdn (movemouse-accel-down 10 600 4 12)
+  mvlt (movemouse-accel-left 10 600 4 12)
+  mvrt (movemouse-accel-right 10 600 4 12)
+
+  scup (mwheel-up   80 120)
+  scdn (mwheel-down 80 120)
+)
+
+;; ----------------------------------------------------------------------------
+;; Base Layer (typing)
+;; ----------------------------------------------------------------------------
 (deflayermap (base)
 
   ;; Tap = Caps Lock
   ;; Hold = Left Ctrl
   caps (tap-hold 175 175 caps lctl)
+
+  ;; Tap = Enter
+  ;; Hold = Right Ctrl (so left-hand shortcuts don't need the left pinky)
+  ;; "release" variant: Ctrl kicks in as soon as you press another key
+  ;; while holding, so Enter+C = Ctrl+C with no 175ms wait.
+  ret  (tap-hold-release 175 175 ret rctl)
 
   ;; Tap = Space
   ;; Hold = Navigation Layer
@@ -60,7 +98,6 @@
   spc spc
 
 )
-
 
 ;; ----------------------------------------------------------------------------
 ;; Navigation Layer (hold Space)
@@ -83,5 +120,50 @@
 
   ;; Forward delete
   bspc del
+
+  ;; Switch to the mouse layer (stays active until you tap Space)
+  h (layer-switch mouse)
+
+)
+
+;; ----------------------------------------------------------------------------
+;; Mouse Layer (Space + H to enter, tap Space to leave)
+;; All keys not used here are dead (XX = does nothing).
+;; ----------------------------------------------------------------------------
+(deflayermap (mouse)
+
+  ;; Cursor movement
+  i @mvup
+  k @mvdn
+  j @mvlt
+  l @mvrt
+
+  ;; Clicks
+  u mlft
+  o mrgt
+
+  ;; Scrolling
+  h @scup
+  ;  @scdn
+
+  ;; Modifiers (Ctrl+click, Shift+click, Ctrl+scroll...)
+  caps lctl
+  lsft lsft
+  rsft rsft
+
+  ;; Exit: back to the typing layer
+  spc  (layer-switch base)
+
+  ;; ---- Dead keys ----
+  grv  XX   1    XX   2    XX   3    XX   4    XX   5    XX
+  6    XX   7    XX   8    XX   9    XX   0    XX   -    XX
+  =    XX   bspc XX
+  tab  XX   q    XX   w    XX   e    XX   r    XX   t    XX
+  y    XX   p    XX   [    XX   ]    XX   \    XX
+  a    XX   s    XX   d    XX   f    XX   g    XX
+  '    XX   ret  XX
+  z    XX   x    XX   c    XX   v    XX   b    XX
+  n    XX   m    XX   ,    XX   .    XX   /    XX
+  lmet XX   lalt XX   rmet XX   rctl XX
 
 )
